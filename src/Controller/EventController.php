@@ -37,8 +37,18 @@ class EventController extends AbstractController
         ]);
     }
 
-    #[Route("/change/date/{id}", name: "change_date", requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[Route("event/change/date/{id}", name: "change_date", requirements: ['id' => '\d+'], methods: ['POST'])]
     public function changeDate(Event $event, Request $request, EntityManagerInterface $em)
+    {
+        $newDate = new \DateTime($request->request->get("newdate"));
+        $event->setDate($newDate);
+        $em->flush();
+
+        return $this->json(["message" => "Évenement modifié", "type" => "success"]);
+    }
+
+    #[Route("/event/change", name: "change_date", requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function change(Event $event, Request $request, EntityManagerInterface $em)
     {
         $newDate = new \DateTime($request->request->get("newdate"));
         $event->setDate($newDate);

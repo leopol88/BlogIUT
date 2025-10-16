@@ -7,6 +7,7 @@ import frLocale from '@fullcalendar/core/locales/fr';
 import axios from "axios";
 import toastr from 'toastr';
 
+
 let calendarEl = document.getElementById('calendar');
 let calendar = new Calendar(calendarEl, {
     locales: [ frLocale ],
@@ -19,10 +20,17 @@ let calendar = new Calendar(calendarEl, {
         right: 'timeGrid,dayGridMonth,timeGridWeek,listWeek'
     },
     events: '/planning/events',
+    editable: true,
+    selectable: true,
+    selectMirror: true,
+    dayMaxEvents: true, 
+    navLinks: true,
     dateClick: function(info) {
         location.href = '/event/new?date=' + info.dateStr.split('+')[0]
     },
-    editable: true,
+    eventClick: function(info) {
+        location.href = '/event/new?date=' + info.dateStr.split('+')[0]
+    },
     eventDrop: function(info) {
         const event = info.event;
         const newDate = event.startStr
@@ -33,8 +41,10 @@ let calendar = new Calendar(calendarEl, {
             if (response.status === 200) {
                 toastr[response.data.type](response.data.message);
             }
+            
         })
     }
+    
     // events: [
     //     {
     //         title: 'Event1',
@@ -46,4 +56,6 @@ let calendar = new Calendar(calendarEl, {
     //     }
     // ],
 });
+
 calendar.render();
+
