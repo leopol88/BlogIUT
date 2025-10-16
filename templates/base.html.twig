@@ -12,6 +12,7 @@
             {{ encore_entry_script_tags('app') }}
             {% block importmap %}{% endblock %}
         {% endblock %}
+        
     </head>
     <body>
     <div class="container m-2 p-2">
@@ -19,6 +20,10 @@
             body
         {% endblock %}
     </div>
-
+  <nav>
+    <a href="{{ path('home') }}">articles</a>
+    <a href="{{ path('planning_index') }}">planning</a>
+    </nav>
     </body>
+    
 </html>
